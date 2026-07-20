@@ -80,7 +80,7 @@ const PROJECTS = [
     stack: ["React", "JavaScript", "Tailwind CSS", "REST APIs"],
     blurb:
       "A complete CRM dashboard featuring lead management, task tracking, follow-ups, and interactive data visualization for enterprise operations.",
-    href: "https://scriptindia.in",
+    href: "https://scriptindia-crm.vercel.app/",
     image: projScriptIndia,
   },
   {
