@@ -435,13 +435,13 @@ function SocialIcon({
 function Marquee() {
   const items = [
     "React",
-    "TypeScript",
+    "Javascript",
     "Tailwind",
     "Node.js",
-    "MongoDB",
+    "MySQL",
     "PHP",
-    "Python",
-    "Framer Motion",
+    "CSS",
+    "HTML",
     "Git",
     "Vercel",
   ];
