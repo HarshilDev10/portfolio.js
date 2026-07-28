@@ -12,6 +12,12 @@ import {
   Download,
   MapPin,
   Sparkles,
+  Send,
+  CheckCircle2,
+  AlertCircle,
+  Loader2,
+  User,
+  MessageSquare,
 } from "lucide-react";
 
 import projMdCollege from "@/assets/proj-mdcollege.png";
@@ -343,16 +349,25 @@ function Hero() {
             initial={{ opacity: 0, y: 12 }}
             animate={{ opacity: 1, y: 0 }}
             transition={{ duration: 0.7, delay: 0.6 }}
-            className="md:col-span-4 md:col-start-9 flex flex-col items-start gap-4"
+            className="md:col-span-5 md:col-start-8 flex flex-col items-start gap-4"
           >
-            <a
-              href={resumePdf}
-              download
-              className="group inline-flex items-center gap-3 rounded-full border border-border px-6 py-4 text-base font-medium transition hover:border-primary hover:text-primary"
-            >
-              <Download className="h-5 w-5" />
-              Download Resume
-            </a>
+            <div className="flex flex-wrap items-center gap-3">
+              <a
+                href="#contact"
+                className="group inline-flex items-center gap-2 rounded-full bg-primary px-6 py-4 text-base font-medium text-primary-foreground transition hover:scale-[1.02] hover:shadow-[0_0_24px_oklch(0.68_0.21_255/0.5)]"
+              >
+                Let's talk
+                <ArrowUpRight className="h-5 w-5 transition group-hover:rotate-45" />
+              </a>
+              <a
+                href={resumePdf}
+                download
+                className="group inline-flex items-center gap-3 rounded-full border border-border px-6 py-4 text-base font-medium transition hover:border-primary hover:text-primary"
+              >
+                <Download className="h-5 w-5" />
+                Download Resume
+              </a>
+            </div>
             <div className="flex items-center gap-1 text-muted-foreground">
               <SocialIcon href="https://github.com/HarshilDev10" label="GitHub">
                 <Github className="h-5 w-5" />
@@ -806,6 +821,155 @@ function Education() {
 /*  Contact                                                                    */
 /* -------------------------------------------------------------------------- */
 
+function ContactForm() {
+  const [result, setResult] = useState("");
+  const [status, setStatus] = useState<"idle" | "submitting" | "success" | "error">("idle");
+
+  const onSubmit = async (event: React.FormEvent<HTMLFormElement>) => {
+    event.preventDefault();
+    setStatus("submitting");
+    setResult("Sending....");
+    const formData = new FormData(event.currentTarget);
+    formData.append("access_key", "f26864c1-d82b-476b-9b8f-c8d79bc3f57f");
+
+    try {
+      const response = await fetch("https://api.web3forms.com/submit", {
+        method: "POST",
+        body: formData,
+      });
+
+      const data = await response.json();
+      if (data.success) {
+        setStatus("success");
+        setResult("Form Submitted Successfully");
+        (event.target as HTMLFormElement).reset();
+      } else {
+        setStatus("error");
+        setResult(data.message || "Error");
+      }
+    } catch (err) {
+      setStatus("error");
+      setResult("Error");
+    }
+  };
+
+  return (
+    <div className="relative overflow-hidden rounded-3xl border border-border bg-surface/40 p-8 backdrop-blur-xl md:p-10">
+      <div className="mb-8 border-b border-border/60 pb-6 flex items-center gap-3">
+        <span className="grid h-10 w-10 place-items-center rounded-xl border border-primary/30 bg-primary/10 text-primary">
+          <MessageSquare className="h-5 w-5" />
+        </span>
+        <div>
+          <h3 className="font-display text-xl font-medium tracking-tight text-foreground">
+            Send a Message
+          </h3>
+          <p className="text-xs text-muted-foreground">
+            Got a project in mind or want to inquire? Drop me a line below.
+          </p>
+        </div>
+      </div>
+
+      <form onSubmit={onSubmit} className="space-y-6">
+        <div className="grid gap-6 sm:grid-cols-2">
+          <div className="space-y-2">
+            <label htmlFor="name" className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <User className="h-3.5 w-3.5 text-primary" /> Name <span className="text-primary">*</span>
+            </label>
+            <input
+              id="name"
+              type="text"
+              name="name"
+              required
+              placeholder="Harshil Patel"
+              className="w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+
+          <div className="space-y-2">
+            <label htmlFor="email" className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+              <Mail className="h-3.5 w-3.5 text-primary" /> Email <span className="text-primary">*</span>
+            </label>
+            <input
+              id="email"
+              type="email"
+              name="email"
+              required
+              placeholder="you@example.com"
+              className="w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+            />
+          </div>
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="subject" className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <Sparkles className="h-3.5 w-3.5 text-primary" /> Subject / Inquiry
+          </label>
+          <input
+            id="subject"
+            type="text"
+            name="subject"
+            placeholder="Web Development Inquiry / Freelance Project"
+            className="w-full rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          />
+        </div>
+
+        <div className="space-y-2">
+          <label htmlFor="message" className="flex items-center gap-2 font-mono text-xs uppercase tracking-wider text-muted-foreground">
+            <MessageSquare className="h-3.5 w-3.5 text-primary" /> Message <span className="text-primary">*</span>
+          </label>
+          <textarea
+            id="message"
+            name="message"
+            rows={4}
+            required
+            placeholder="Tell me about your project, timeline, or goals..."
+            className="w-full resize-none rounded-xl border border-border bg-background/60 px-4 py-3 text-sm text-foreground placeholder:text-muted-foreground/50 transition focus:border-primary focus:outline-none focus:ring-1 focus:ring-primary"
+          ></textarea>
+        </div>
+
+        <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4 pt-2">
+          <button
+            type="submit"
+            disabled={status === "submitting"}
+            className="group relative inline-flex items-center gap-3 rounded-full bg-primary px-7 py-3.5 text-sm font-medium text-primary-foreground transition hover:scale-[1.02] hover:shadow-[0_0_24px_oklch(0.68_0.21_255/0.5)] disabled:opacity-60 disabled:cursor-not-allowed cursor-pointer"
+          >
+            {status === "submitting" ? (
+              <>
+                <Loader2 className="h-4 w-4 animate-spin" />
+                Sending....
+              </>
+            ) : (
+              <>
+                Submit Form
+                <Send className="h-4 w-4 transition group-hover:translate-x-0.5 group-hover:-translate-y-0.5" />
+              </>
+            )}
+          </button>
+
+          {result && (
+            <motion.div
+              initial={{ opacity: 0, y: 5 }}
+              animate={{ opacity: 1, y: 0 }}
+              className={`flex items-center gap-2 rounded-full px-4 py-2 text-xs font-medium ${
+                status === "success"
+                  ? "border border-emerald-500/30 bg-emerald-500/10 text-emerald-400"
+                  : status === "error"
+                  ? "border border-rose-500/30 bg-rose-500/10 text-rose-400"
+                  : "border border-primary/30 bg-primary/10 text-primary"
+              }`}
+            >
+              {status === "success" && <CheckCircle2 className="h-4 w-4 shrink-0" />}
+              {status === "error" && <AlertCircle className="h-4 w-4 shrink-0" />}
+              {status === "submitting" && <Loader2 className="h-4 w-4 animate-spin shrink-0" />}
+              <span>{result}</span>
+            </motion.div>
+          )}
+        </div>
+      </form>
+    </div>
+  );
+}
+
 function Contact() {
   return (
     <section
@@ -824,7 +988,7 @@ function Contact() {
         <p className="font-mono text-xs uppercase tracking-[0.3em] text-muted-foreground">
           06 / Contact
         </p>
-        <h2 className="mt-8 font-display text-[clamp(3rem,10vw,9rem)] font-medium leading-[0.9] tracking-tight">
+        <h2 className="mt-8 font-display text-[clamp(3rem,10vw,8rem)] font-medium leading-[0.9] tracking-tight">
           Let's build
           <br />
           something{" "}
@@ -842,16 +1006,22 @@ function Contact() {
           .
         </h2>
 
-        <div className="mt-16 grid gap-10 md:grid-cols-12">
-          <div className="md:col-span-6">
-            <a
-              href="mailto:harshildeveloper10@gmail.com"
-              className="group inline-flex items-center gap-3 font-display text-2xl font-medium tracking-tight transition hover:text-primary md:text-4xl"
-            >
-              harshildeveloper10@gmail.com
-              <ArrowUpRight className="h-7 w-7 transition group-hover:rotate-45" />
-            </a>
-            <ul className="mt-10 space-y-3 text-muted-foreground">
+        <div className="mt-16 grid gap-12 lg:grid-cols-12 items-start">
+          <div className="lg:col-span-5 space-y-10">
+            <div>
+              <p className="text-lg text-muted-foreground leading-relaxed">
+                Have a project idea, question, or looking for a developer to join your team? Feel free to send an inquiry form or reach out directly.
+              </p>
+              <a
+                href="mailto:harshildeveloper10@gmail.com"
+                className="group mt-6 inline-flex items-center gap-3 font-display text-xl font-medium tracking-tight transition hover:text-primary sm:text-2xl md:text-3xl"
+              >
+                harshildeveloper10@gmail.com
+                <ArrowUpRight className="h-6 w-6 transition group-hover:rotate-45" />
+              </a>
+            </div>
+
+            <ul className="space-y-4 text-muted-foreground">
               <ContactRow icon={<Phone className="h-4 w-4" />} href="tel:+919913098634">
                 +91 99130 98634
               </ContactRow>
@@ -865,37 +1035,41 @@ function Contact() {
                 Vapi, Gujarat — India
               </ContactRow>
             </ul>
+
+            <div>
+              <p className="text-xs font-mono uppercase tracking-[0.25em] text-muted-foreground">
+                Elsewhere
+              </p>
+              <ul className="mt-4 divide-y divide-border border-y border-border">
+                {[
+                  { label: "GitHub", href: "https://github.com/HarshilDev10" },
+                  {
+                    label: "LinkedIn",
+                    href: "https://www.linkedin.com/in/harshil-patell/",
+                  },
+                  { label: "Instagram", href: "https://instagram.com/" },
+                  { label: "Email", href: "mailto:harshildeveloper10@gmail.com" },
+                ].map((s) => (
+                  <li key={s.label}>
+                    <a
+                      href={s.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="group flex items-center justify-between py-3 transition hover:text-primary"
+                    >
+                      <span className="font-display text-xl font-medium tracking-tight">
+                        {s.label}
+                      </span>
+                      <ArrowUpRight className="h-4 w-4 text-muted-foreground transition group-hover:rotate-45 group-hover:text-primary" />
+                    </a>
+                  </li>
+                ))}
+              </ul>
+            </div>
           </div>
 
-          <div className="md:col-span-5 md:col-start-8">
-            <p className="text-sm uppercase tracking-[0.25em] text-muted-foreground">
-              Elsewhere
-            </p>
-            <ul className="mt-6 divide-y divide-border border-y border-border">
-              {[
-                { label: "GitHub", href: "https://github.com/HarshilDev10" },
-                {
-                  label: "LinkedIn",
-                  href: "https://www.linkedin.com/in/harshil-patell/",
-                },
-                { label: "Instagram", href: "https://instagram.com/" },
-                { label: "Email", href: "mailto:harshildeveloper10@gmail.com" },
-              ].map((s) => (
-                <li key={s.label}>
-                  <a
-                    href={s.href}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="group flex items-center justify-between py-4 transition hover:text-primary"
-                  >
-                    <span className="font-display text-2xl font-medium tracking-tight">
-                      {s.label}
-                    </span>
-                    <ArrowUpRight className="h-5 w-5 text-muted-foreground transition group-hover:rotate-45 group-hover:text-primary" />
-                  </a>
-                </li>
-              ))}
-            </ul>
+          <div className="lg:col-span-7">
+            <ContactForm />
           </div>
         </div>
       </div>
