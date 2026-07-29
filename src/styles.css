@@ -33,43 +33,41 @@
   --color-surface: var(--surface);
   --color-surface-elevated: var(--surface-elevated);
   --color-ink: var(--ink);
-  --font-display: "Poppins", ui-sans-serif, system-ui, sans-serif;
-  --font-sans: "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-display: "Outfit", "Poppins", ui-sans-serif, system-ui, sans-serif;
+  --font-sans: "Inter", "Poppins", ui-sans-serif, system-ui, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, monospace;
-
 }
 
 :root {
-  --radius: 0.75rem;
-  /* Modern deep navy with electric cobalt accent */
-  --background: oklch(0.13 0.018 260);
-  --foreground: oklch(0.97 0.005 250);
-  --ink: oklch(0.08 0.015 260);
-  --surface: oklch(0.18 0.022 260);
-  --surface-elevated: oklch(0.23 0.028 260);
-  --card: oklch(0.18 0.022 260);
-  --card-foreground: oklch(0.97 0.005 250);
-  --popover: oklch(0.18 0.022 260);
-  --popover-foreground: oklch(0.97 0.005 250);
-  --primary: oklch(0.68 0.21 255);          /* electric cobalt */
+  --radius: 0.85rem;
+  /* Cosmic Midnight & Electric Violet / Cyan Accent System (Huashu Design) */
+  --background: oklch(0.11 0.022 265);
+  --foreground: oklch(0.98 0.005 250);
+  --ink: oklch(0.06 0.018 265);
+  --surface: oklch(0.15 0.025 265 / 70%);
+  --surface-elevated: oklch(0.20 0.032 265 / 80%);
+  --card: oklch(0.16 0.028 265 / 65%);
+  --card-foreground: oklch(0.98 0.005 250);
+  --popover: oklch(0.15 0.025 265);
+  --popover-foreground: oklch(0.98 0.005 250);
+  --primary: oklch(0.70 0.22 260);          /* Electric Cobalt Violet */
   --primary-foreground: oklch(0.99 0.005 250);
-  --secondary: oklch(0.23 0.028 260);
-  --secondary-foreground: oklch(0.97 0.005 250);
-  --muted: oklch(0.23 0.028 260);
-  --muted-foreground: oklch(0.68 0.018 255);
-  --accent: oklch(0.68 0.21 255);
-  --accent-foreground: oklch(0.99 0.005 250);
-  --destructive: oklch(0.6 0.22 25);
+  --secondary: oklch(0.22 0.035 265);
+  --secondary-foreground: oklch(0.98 0.005 250);
+  --muted: oklch(0.20 0.025 265);
+  --muted-foreground: oklch(0.70 0.02 260);
+  --accent: oklch(0.72 0.20 190);           /* Electric Cyan Highlight */
+  --accent-foreground: oklch(0.08 0.02 265);
+  --destructive: oklch(0.62 0.24 25);
   --destructive-foreground: oklch(0.98 0.005 250);
-  --border: oklch(0.97 0.005 250 / 10%);
-  --input: oklch(0.97 0.005 250 / 14%);
-  --ring: oklch(0.68 0.21 255);
+  --border: oklch(0.98 0.005 250 / 12%);
+  --input: oklch(0.98 0.005 250 / 15%);
+  --ring: oklch(0.70 0.22 260);
 }
 
-
 .dark {
-  --background: oklch(0.14 0.005 60);
-  --foreground: oklch(0.96 0.015 85);
+  --background: oklch(0.10 0.02 265);
+  --foreground: oklch(0.98 0.005 250);
 }
 
 @layer base {
@@ -85,17 +83,33 @@
     font-family: var(--font-sans);
     font-feature-settings: "ss01", "cv11";
     -webkit-font-smoothing: antialiased;
+    overflow-x: hidden;
   }
   ::selection {
-    background: var(--color-primary);
-    color: var(--color-primary-foreground);
+    background: oklch(0.70 0.22 260 / 30%);
+    color: oklch(0.99 0.005 250);
   }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: oklch(0.11 0.022 265);
+}
+::-webkit-scrollbar-thumb {
+  background: oklch(0.25 0.03 265);
+  border-radius: 4px;
+}
+::-webkit-scrollbar-thumb:hover {
+  background: oklch(0.40 0.08 260);
 }
 
 @utility font-display {
   font-family: var(--font-display);
   font-feature-settings: "liga", "dlig";
-  letter-spacing: -0.02em;
+  letter-spacing: -0.03em;
 }
 
 @utility grain {
@@ -105,16 +119,55 @@
     position: absolute;
     inset: 0;
     pointer-events: none;
-    opacity: 0.06;
+    opacity: 0.04;
     mix-blend-mode: overlay;
-    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+    background-image: url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
   }
 }
 
 @utility marquee {
-  animation: marquee 40s linear infinite;
+  animation: marquee 35s linear infinite;
 }
 @keyframes marquee {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
+}
+
+@utility glass-card {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+}
+
+@utility glass-card-interactive {
+  background: rgba(255, 255, 255, 0.03);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border: 1px solid rgba(255, 255, 255, 0.08);
+  box-shadow: 0 8px 32px 0 rgba(0, 0, 0, 0.37);
+  transition: all 0.4s cubic-bezier(0.16, 1, 0.3, 1);
+
+  &:hover {
+    background: rgba(255, 255, 255, 0.06);
+    border-color: rgba(147, 51, 234, 0.4);
+    transform: translateY(-4px);
+    box-shadow: 0 16px 40px -10px rgba(147, 51, 234, 0.25);
+  }
+}
+
+@utility gradient-text {
+  background-image: linear-gradient(135deg, oklch(0.85 0.18 260), oklch(0.72 0.24 190), oklch(0.78 0.22 330));
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+}
+
+@utility glow-cyan {
+  box-shadow: 0 0 25px -5px oklch(0.72 0.20 190 / 0.4);
+}
+
+@utility glow-violet {
+  box-shadow: 0 0 30px -5px oklch(0.70 0.22 260 / 0.5);
 }
