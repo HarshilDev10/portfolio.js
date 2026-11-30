@@ -1,15 +1,24 @@
 import { useEffect, useRef, useState } from "react";
 import gsap from "gsap";
 import { useGSAP } from "@gsap/react";
+import { Volume2, VolumeX } from "lucide-react";
+import {
+  isIntroAudioRunning,
+  playCurtainSound,
+  playKeystrokeSound,
+  preloadKeystrokes,
+  unlockIntroAudio,
+} from "./introAudio";
 
 const LEAD_TEXT = "Welcome to the world of a ";
-const ACCENT_WORD = "developer.";
-const FULL_TEXT = LEAD_TEXT + ACCENT_WORD;
+const ACCENT_WORD = "developer";
+const TAIL_TEXT = ".";
+const FULL_TEXT = LEAD_TEXT + ACCENT_WORD + TAIL_TEXT;
 
 /**
  * Pure monochrome two-layer 3D split curtain loader.
- * Smooth 60fps GSAP typing (zero React re-renders per frame) followed by
- * a crisp vertical seam line and dual-layer charcoal/silver curtain reveal.
+ * Waits briefly for the keystroke audio buffer to decode so letter 1 and
+ * keystroke 1 fire together in exact 1-to-1 sync.
  */
 export function IntroCurtain({
   onRevealStart,
@@ -19,6 +28,12 @@ export function IntroCurtain({
   onComplete?: () => void;
 }) {
   const [dismissed, setDismissed] = useState(false);
+  const [audioBufferReady, setAudioBufferReady] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(true);
+  const [audioUnlocked, setAudioUnlocked] = useState(false);
+
+  const soundEnabledRef = useRef(true);
+  soundEnabledRef.current = soundEnabled;
 
   const rootRef = useRef<HTMLDivElement>(null);
   const leftBgRef = useRef<HTMLDivElement>(null);
@@ -31,10 +46,48 @@ export function IntroCurtain({
   const centerBoxRef = useRef<HTMLDivElement>(null);
   const leadSpanRef = useRef<HTMLSpanElement>(null);
   const accentSpanRef = useRef<HTMLSpanElement>(null);
+  const tailSpanRef = useRef<HTMLSpanElement>(null);
   const cursorRef = useRef<HTMLSpanElement>(null);
   const progressBarRef = useRef<HTMLDivElement>(null);
   const percentTextRef = useRef<HTMLSpanElement>(null);
   const tlRef = useRef<gsap.core.Timeline | null>(null);
+
+  // Preload & decode audio before starting typing (max 250ms wait so page never hangs)
+  useEffect(() => {
+    if (dismissed) return;
+    let cancelled = false;
+
+    const tryUnlock = async () => {
+      if (!soundEnabledRef.current) return;
+      const ok = await unlockIntroAudio();
+      if (ok && !cancelled) setAudioUnlocked(true);
+    };
+
+    const fallbackTimer = window.setTimeout(() => {
+      if (!cancelled) setAudioBufferReady(true);
+    }, 250);
+
+    preloadKeystrokes().finally(() => {
+      window.clearTimeout(fallbackTimer);
+      if (!cancelled) setAudioBufferReady(true);
+    });
+    tryUnlock();
+
+    const onGesture = () => {
+      tryUnlock();
+    };
+    window.addEventListener("pointerdown", onGesture, { passive: true });
+    window.addEventListener("keydown", onGesture, { passive: true });
+    window.addEventListener("touchstart", onGesture, { passive: true });
+
+    return () => {
+      cancelled = true;
+      window.clearTimeout(fallbackTimer);
+      window.removeEventListener("pointerdown", onGesture);
+      window.removeEventListener("keydown", onGesture);
+      window.removeEventListener("touchstart", onGesture);
+    };
+  }, [dismissed]);
 
   useEffect(() => {
     if (dismissed) {
@@ -53,10 +106,26 @@ export function IntroCurtain({
     onComplete?.();
   };
 
-  const handleSkip = () => {
+  const toggleSound = async () => {
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    soundEnabledRef.current = next;
+    if (next) {
+      const ok = await unlockIntroAudio();
+      setAudioUnlocked(ok);
+      if (ok) playKeystrokeSound(false, true);
+    }
+  };
+
+  const handleSkip = async () => {
     if (dismissed) return;
     tlRef.current?.kill();
     onRevealStart?.();
+
+    if (soundEnabledRef.current) {
+      await unlockIntroAudio();
+      playCurtainSound(0.55);
+    }
 
     const left = leftBgRef.current;
     const right = rightBgRef.current;
@@ -124,6 +193,8 @@ export function IntroCurtain({
         return;
       }
 
+      if (!audioBufferReady) return;
+
       if (cursor) {
         gsap.to(cursor, {
           opacity: 0,
@@ -134,29 +205,30 @@ export function IntroCurtain({
         });
       }
 
-      const state = { chars: 0, progress: 0 };
       const tl = gsap.timeline({ onComplete: finishIntro });
       tlRef.current = tl;
 
       tl.from([header, footer, center], {
         opacity: 0,
-        y: 12,
-        duration: 0.35,
-        stagger: 0.05,
+        y: 10,
+        duration: 0.22,
         ease: "power2.out",
       });
 
-      tl.to(
-        state,
-        {
-          chars: FULL_TEXT.length,
-          progress: 100,
-          duration: 1.45,
-          ease: "none",
-          onUpdate: () => {
-            const count = Math.round(state.chars);
-            const leadCount = Math.min(count, LEAD_TEXT.length);
-            const accentCount = Math.max(0, count - LEAD_TEXT.length);
+      // Start typing right after UI fade-in so sound and letter 1 start together
+      let typingTime = 0.24;
+      for (let i = 1; i <= FULL_TEXT.length; i++) {
+        const ch = FULL_TEXT[i - 1];
+        const isSpace = ch === " ";
+        const isDot = ch === ".";
+        const step = isSpace ? 0.085 : isDot ? 0.075 : 0.045 + ((i * 7) % 5) * 0.004;
+
+        tl.call(
+          () => {
+            const leadCount = Math.min(i, LEAD_TEXT.length);
+            const accentEnd = LEAD_TEXT.length + ACCENT_WORD.length;
+            const accentCount = Math.max(0, Math.min(i, accentEnd) - LEAD_TEXT.length);
+            const tailCount = Math.max(0, i - accentEnd);
 
             if (leadSpanRef.current) {
               leadSpanRef.current.textContent = LEAD_TEXT.slice(0, leadCount);
@@ -164,23 +236,38 @@ export function IntroCurtain({
             if (accentSpanRef.current) {
               accentSpanRef.current.textContent = ACCENT_WORD.slice(0, accentCount);
             }
+            if (tailSpanRef.current) {
+              tailSpanRef.current.textContent = TAIL_TEXT.slice(0, tailCount);
+            }
+            const pct = Math.round((i / FULL_TEXT.length) * 100);
             if (progressBarRef.current) {
-              progressBarRef.current.style.transform = `scaleX(${state.progress / 100})`;
+              progressBarRef.current.style.transform = `scaleX(${pct / 100})`;
             }
             if (percentTextRef.current) {
-              percentTextRef.current.textContent = `${String(Math.round(state.progress)).padStart(3, "0")}%`;
+              percentTextRef.current.textContent = `${String(pct).padStart(3, "0")}%`;
+            }
+
+            if (soundEnabledRef.current && isIntroAudioRunning()) {
+              playKeystrokeSound(isSpace, i > LEAD_TEXT.length);
             }
           },
-        },
-        "-=0.1",
-      );
+          [],
+          typingTime,
+        );
+
+        typingTime += step;
+      }
 
       if (seam) {
-        tl.to(seam, {
-          scaleY: 1,
-          duration: 0.35,
-          ease: "power3.inOut",
-        });
+        tl.to(
+          seam,
+          {
+            scaleY: 1,
+            duration: 0.35,
+            ease: "power3.inOut",
+          },
+          typingTime + 0.08,
+        );
       }
 
       tl.to({}, { duration: 0.22 });
@@ -204,6 +291,11 @@ export function IntroCurtain({
             transformOrigin: "left center",
             duration: 0.85,
             ease: "power4.inOut",
+            onStart: () => {
+              if (soundEnabledRef.current && isIntroAudioRunning()) {
+                playCurtainSound(0.85);
+              }
+            },
           },
           "<",
         )
@@ -237,7 +329,7 @@ export function IntroCurtain({
           "<",
         );
     },
-    { scope: rootRef },
+    { scope: rootRef, dependencies: [audioBufferReady] },
   );
 
   if (dismissed) return null;
@@ -308,7 +400,12 @@ export function IntroCurtain({
 
         <h2 className="min-h-[2.6em] font-display text-3xl font-bold leading-[1.15] tracking-tight text-white sm:min-h-[1.3em] sm:text-5xl md:text-6xl">
           <span ref={leadSpanRef} />
-          <span ref={accentSpanRef} className="text-neutral-400" />
+          <span
+            ref={accentSpanRef}
+            style={{ fontFamily: '"Dancing Script", cursive' }}
+            className="text-[1.16em] font-bold italic tracking-normal text-neutral-300"
+          />
+          <span ref={tailSpanRef} />
           <span
             ref={cursorRef}
             aria-hidden
@@ -334,19 +431,41 @@ export function IntroCurtain({
         </div>
       </div>
 
-      {/* Bottom Bar + Skip */}
+      {/* Bottom Bar + Sound Toggle & Skip */}
       <div
         ref={footerBarRef}
-        className="relative z-20 flex items-center justify-between px-6 py-6 md:px-12"
+        className="relative z-20 flex items-center justify-between gap-4 px-6 py-6 md:px-12"
       >
         <span className="font-mono text-xs text-neutral-500">Pune, Maharashtra · India</span>
-        <button
-          type="button"
-          onClick={handleSkip}
-          className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-xs text-neutral-200 transition hover:border-white hover:text-white cursor-pointer"
-        >
-          Skip →
-        </button>
+
+        <div className="flex items-center gap-2.5">
+          <button
+            type="button"
+            onClick={toggleSound}
+            className="inline-flex items-center gap-1.5 rounded-full border border-white/20 px-3.5 py-1.5 font-mono text-xs text-neutral-200 transition hover:border-white hover:text-white cursor-pointer"
+            aria-label={soundEnabled ? "Mute intro sound" : "Enable intro sound"}
+          >
+            {soundEnabled ? (
+              <>
+                <Volume2 className="h-3.5 w-3.5" />
+                <span>{audioUnlocked ? "Sound On" : "Tap for Sound"}</span>
+              </>
+            ) : (
+              <>
+                <VolumeX className="h-3.5 w-3.5 text-neutral-400" />
+                <span className="text-neutral-400">Muted</span>
+              </>
+            )}
+          </button>
+
+          <button
+            type="button"
+            onClick={handleSkip}
+            className="rounded-full border border-white/20 px-4 py-1.5 font-mono text-xs text-neutral-200 transition hover:border-white hover:text-white cursor-pointer"
+          >
+            Skip →
+          </button>
+        </div>
       </div>
     </div>
   );
