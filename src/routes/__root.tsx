@@ -77,17 +77,37 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
     meta: [
       { charSet: "utf-8" },
       { name: "viewport", content: "width=device-width, initial-scale=1" },
-      { title: "Harshil Patel — Front-end Developer & JavaScript Engineer" },
-      { name: "description", content: "Portfolio of Harshil Patel — front-end developer crafting fast, considered web experiences with React, TypeScript and modern tooling." },
+      { title: "Harshil Patel" },
+      {
+        name: "description",
+        content:
+          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+      },
       { name: "author", content: "Harshil Patel" },
-      { property: "og:title", content: "Harshil Patel — Front-end Developer & JavaScript Engineer" },
-      { property: "og:description", content: "Portfolio of Harshil Patel — front-end developer crafting fast, considered web experiences with React, TypeScript and modern tooling." },
+      { property: "og:title", content: "Harshil Patel" },
+      {
+        property: "og:description",
+        content:
+          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+      },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
-      { name: "twitter:title", content: "Harshil Patel — Front-end Developer & JavaScript Engineer" },
-      { name: "twitter:description", content: "Portfolio of Harshil Patel — front-end developer crafting fast, considered web experiences with React, TypeScript and modern tooling." },
-      { property: "og:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4a36211-e605-43cd-8078-d25cf9c70c35/id-preview-87365909--26704db5-e961-47d9-8b81-1b611735fd3f.lovable.app-1782740386675.png" },
-      { name: "twitter:image", content: "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4a36211-e605-43cd-8078-d25cf9c70c35/id-preview-87365909--26704db5-e961-47d9-8b81-1b611735fd3f.lovable.app-1782740386675.png" },
+      { name: "twitter:title", content: "Harshil Patel" },
+      {
+        name: "twitter:description",
+        content:
+          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+      },
+      {
+        property: "og:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4a36211-e605-43cd-8078-d25cf9c70c35/id-preview-87365909--26704db5-e961-47d9-8b81-1b611735fd3f.lovable.app-1782740386675.png",
+      },
+      {
+        name: "twitter:image",
+        content:
+          "https://pub-bb2e103a32db4e198524a2e9ed8f35b4.r2.dev/f4a36211-e605-43cd-8078-d25cf9c70c35/id-preview-87365909--26704db5-e961-47d9-8b81-1b611735fd3f.lovable.app-1782740386675.png",
+      },
     ],
     links: [
       { rel: "stylesheet", href: appCss },
@@ -95,9 +115,8 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       { rel: "preconnect", href: "https://fonts.gstatic.com", crossOrigin: "anonymous" },
       {
         rel: "stylesheet",
-        href: "https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800;900&family=Poppins:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap",
+        href: "https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap",
       },
-
     ],
   }),
 
