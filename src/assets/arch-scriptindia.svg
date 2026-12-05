@@ -1,0 +1,142 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">Script India CRM System Architecture</title>
+  <desc id="desc">Three-tier architecture showing React Admin and Employee portals connecting via REST API and Socket.io to Node.js and Express middleware, MySQL/TiDB, Cloudinary, and Nodemailer.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#e2e5ea" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d0f12" />
+    </marker>
+    <marker id="arrowMuted" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#525866" />
+    </marker>
+  </defs>
+
+  <!-- Canvas Background -->
+  <rect width="1200" height="675" fill="#ffffff" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.6" />
+
+  <!-- Header Bar -->
+  <rect x="36" y="28" width="1128" height="54" rx="12" fill="#ffffff" stroke="#d4d8df" stroke-width="1.5" />
+  <rect x="52" y="43" width="10" height="24" rx="3" fill="#0d0f12" />
+  <text x="74" y="54" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0d0f12" dominant-baseline="middle">SCRIPT INDIA CRM — SYSTEM ARCHITECTURE</text>
+  <rect x="752" y="40" width="396" height="30" rx="15" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1" />
+  <text x="950" y="56" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#525866" text-anchor="middle" dominant-baseline="middle">REACT.JS · NODE.JS · EXPRESS · MYSQL · SOCKET.IO</text>
+
+  <!-- COLUMN 1: CLIENT LAYER -->
+  <rect x="36" y="102" width="320" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="58" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">01 / CLIENT LAYER</text>
+  <text x="58" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">React.js SPA</text>
+  <text x="58" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">Tailwind CSS · Protected Routes</text>
+
+  <!-- Admin Portal Card -->
+  <rect x="56" y="198" width="280" height="114" rx="12" fill="#ffffff" stroke="#0d0f12" stroke-width="1.5" />
+  <rect x="72" y="213" width="64" height="20" rx="10" fill="#0d0f12" />
+  <text x="104" y="224" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">ADMIN</text>
+  <text x="146" y="224" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12" dominant-baseline="middle">Admin Portal</text>
+  <text x="72" y="254" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Leads, Conversions &amp; Sales KPIs</text>
+  <text x="72" y="274" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• User Roles, Projects &amp; Reports</text>
+  <text x="72" y="294" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Team Attendance &amp; Schedule Control</text>
+
+  <!-- Employee Portal Card -->
+  <rect x="56" y="328" width="280" height="114" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <rect x="72" y="343" width="84" height="20" rx="10" fill="#f4f5f7" stroke="#cfd5df" stroke-width="1" />
+  <text x="114" y="354" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">EMPLOYEE</text>
+  <text x="166" y="354" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12" dominant-baseline="middle">Employee Portal</text>
+  <text x="72" y="384" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Assigned Leads &amp; Follow-Ups</text>
+  <text x="72" y="404" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Tasks, Meetings &amp; Unified Calendar</text>
+  <text x="72" y="424" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• GPS Check-In / Check-Out Logs</text>
+
+  <!-- Client Capabilities Card -->
+  <rect x="56" y="458" width="280" height="108" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="72" y="484" font-family="Inter, system-ui, sans-serif" font-size="13" font-weight="700" fill="#0d0f12">Browser Modules</text>
+  <text x="72" y="507" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• HTTP-Only Cookie Session Handling</text>
+  <text x="72" y="527" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Socket.io Real-Time Listener</text>
+  <text x="72" y="547" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Browser Geolocation Coordinates API</text>
+
+  <!-- Arrows: Column 1 -> Column 2 -->
+  <line x1="356" y1="255" x2="432" y2="255" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="364" y="232" width="62" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="395" y="242" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">HTTPS REST</text>
+
+  <line x1="356" y1="385" x2="432" y2="385" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="364" y="362" width="62" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="395" y="372" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">JWT COOKIE</text>
+
+  <line x1="356" y1="512" x2="432" y2="512" stroke="#525866" stroke-width="2" stroke-dasharray="4 3" marker-end="url(#arrowMuted)" marker-start="url(#arrowMuted)" />
+  <rect x="364" y="489" width="62" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="395" y="499" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#525866" text-anchor="middle" dominant-baseline="middle">WSS LIVE</text>
+
+  <!-- COLUMN 2: API & REAL-TIME LAYER -->
+  <rect x="438" y="102" width="324" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="460" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">02 / SERVER &amp; SECURITY</text>
+  <text x="460" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">Node.js &amp; Express.js</text>
+  <text x="460" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">Auth Guards · REST API · WebSockets</text>
+
+  <!-- Security Middleware Card (Highlighted Dark) -->
+  <rect x="458" y="198" width="284" height="114" rx="12" fill="#0d0f12" />
+  <text x="474" y="226" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Security &amp; Access Middleware</text>
+  <text x="474" y="252" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• JWT Signature Verification</text>
+  <text x="474" y="272" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Role-Based Access Control (RBAC)</text>
+  <text x="474" y="292" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Resource Ownership Validation</text>
+
+  <!-- REST Controllers Card -->
+  <rect x="458" y="328" width="284" height="114" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="474" y="355" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Modular REST Controllers</text>
+  <text x="474" y="381" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Leads, Follow-Ups, Call &amp; SMS Logs</text>
+  <text x="474" y="401" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Tasks, Projects, Meetings &amp; Calendar</text>
+  <text x="474" y="421" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• GPS Attendance Verification Engine</text>
+
+  <!-- Socket.io Server Card -->
+  <rect x="458" y="458" width="284" height="108" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="474" y="484" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Socket.io Real-Time Hub</text>
+  <text x="474" y="507" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Private User &amp; Role Rooms</text>
+  <text x="474" y="527" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Instant Lead &amp; Task Push Alerts</text>
+  <text x="474" y="547" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Live Notification Bell Sync</text>
+
+  <!-- Arrows: Column 2 -> Column 3 -->
+  <line x1="762" y1="264" x2="838" y2="264" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="769" y="241" width="64" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="801" y="251" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">PARAM SQL</text>
+
+  <line x1="762" y1="395" x2="838" y2="395" stroke="#525866" stroke-width="2" marker-end="url(#arrowMuted)" />
+  <rect x="769" y="372" width="64" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="801" y="382" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#525866" text-anchor="middle" dominant-baseline="middle">MEDIA API</text>
+
+  <line x1="762" y1="512" x2="838" y2="512" stroke="#525866" stroke-width="2" marker-end="url(#arrowMuted)" />
+  <rect x="769" y="489" width="64" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="801" y="499" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#525866" text-anchor="middle" dominant-baseline="middle">SMTP TLS</text>
+
+  <!-- COLUMN 3: DATA & EXTERNAL SERVICES -->
+  <rect x="844" y="102" width="320" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="866" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">03 / DATA &amp; INTEGRATIONS</text>
+  <text x="866" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">Storage &amp; Cloud Services</text>
+  <text x="866" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">Relational DB · Media CDN · Mailer</text>
+
+  <!-- MySQL / TiDB Card -->
+  <rect x="864" y="198" width="280" height="136" rx="12" fill="#0d0f12" />
+  <rect x="880" y="214" width="106" height="20" rx="10" fill="#262a32" />
+  <text x="933" y="225" font-family="JetBrains Mono, monospace" font-size="10" font-weight="700" fill="#ffffff" text-anchor="middle" dominant-baseline="middle">MYSQL / TIDB</text>
+  <text x="880" y="256" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Relational Database</text>
+  <text x="880" y="280" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Parameterized Injection-Safe SQL</text>
+  <text x="880" y="300" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Normalized Users, Leads &amp; Tasks</text>
+  <text x="880" y="320" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• GPS Attendance &amp; Activity Logs</text>
+
+  <!-- Cloudinary Card -->
+  <rect x="864" y="350" width="280" height="100" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="880" y="378" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Cloudinary Cloud Storage</text>
+  <text x="880" y="402" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Profile Assets &amp; Project Documents</text>
+  <text x="880" y="422" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Optimized CDN Media Delivery</text>
+
+  <!-- Nodemailer Card -->
+  <rect x="864" y="466" width="280" height="100" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="880" y="494" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Nodemailer Automation</text>
+  <text x="880" y="518" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Automated Lead &amp; Task Email Alerts</text>
+  <text x="880" y="538" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Account Onboarding Notifications</text>
+
+  <!-- Footer Strip -->
+  <rect x="36" y="604" width="1128" height="44" rx="10" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="600" y="627" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">AUTH: JWT HTTP-Only + RBAC   |   REALTIME: Socket.io Private Rooms   |   SQL: Parameterized Queries   |   ATTENDANCE: GPS Verification</text>
+</svg>
+

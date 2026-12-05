@@ -9,23 +9,23 @@ import {
   Check,
   CheckCircle2,
   ChevronRight,
-  Code2,
   Copy,
   Download,
   ExternalLink,
+  Eye,
   Github,
   Instagram,
+  Layers,
   Linkedin,
   Loader2,
   Mail,
   MapPin,
   Menu,
   Phone,
-  Search,
   Send,
 } from "lucide-react";
 
-import resumePdf from "../../assets/Harshil_Patel_Resume.pdf";
+import resumePdf from "../../assets/Harshil_Patel.pdf";
 import {
   EDUCATION,
   EXPERIENCE,
@@ -40,15 +40,6 @@ import { Hero3DStage } from "@/components/portfolio/Hero3DStage";
 import { PinnedProjects3D } from "@/components/portfolio/PinnedProjects3D";
 import { IntroCurtain } from "@/components/portfolio/IntroCurtain";
 
-import {
-  CommandDialog,
-  CommandEmpty,
-  CommandGroup,
-  CommandInput,
-  CommandItem,
-  CommandList,
-  CommandSeparator,
-} from "@/components/ui/command";
 import {
   Dialog,
   DialogContent,
@@ -71,13 +62,13 @@ export const Route = createFileRoute("/")({
       {
         name: "description",
         content:
-          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+          "Portfolio of Harshil Patel — a Frontend Developer crafting clean, responsive websites and web applications with React.js and JavaScript.",
       },
       { property: "og:title", content: "Harshil Patel" },
       {
         property: "og:description",
         content:
-          "Projects, skills, and contact details for Harshil Patel, a web developer in Pune, India.",
+          "Projects, technical skills, and experience of Harshil Patel, a Frontend Developer in Pune, India.",
       },
     ],
   }),
@@ -90,20 +81,8 @@ export const Route = createFileRoute("/")({
 
 function Portfolio() {
   const [introStartedReveal, setIntroStartedReveal] = useState(false);
-  const [commandOpen, setCommandOpen] = useState(false);
   const [selectedProject, setSelectedProject] = useState<Project | null>(null);
   const [selectedCert, setSelectedCert] = useState<{ title: string; url: string } | null>(null);
-
-  useEffect(() => {
-    const down = (e: KeyboardEvent) => {
-      if (e.key === "k" && (e.metaKey || e.ctrlKey)) {
-        e.preventDefault();
-        setCommandOpen((open) => !open);
-      }
-    };
-    document.addEventListener("keydown", down);
-    return () => document.removeEventListener("keydown", down);
-  }, []);
 
   return (
     <main className="relative min-h-screen bg-white text-[#0d0f12] antialiased selection:bg-[#0d0f12] selection:text-white">
@@ -111,7 +90,7 @@ function Portfolio() {
       <Toaster position="bottom-right" theme="light" />
       <ScrollProgressBar />
 
-      <Nav onOpenCommand={() => setCommandOpen(true)} />
+      <Nav />
 
       <Hero ready={introStartedReveal} />
       <StatsStrip />
@@ -125,15 +104,6 @@ function Portfolio() {
       <ContactSection />
       <Footer />
 
-      <CommandPaletteModal
-        open={commandOpen}
-        onOpenChange={setCommandOpen}
-        onSelectProject={(p) => {
-          setCommandOpen(false);
-          setSelectedProject(p);
-        }}
-      />
-
       <ProjectDetailModal project={selectedProject} onClose={() => setSelectedProject(null)} />
 
       <CertificateModal cert={selectedCert} onClose={() => setSelectedCert(null)} />
@@ -145,7 +115,7 @@ function Portfolio() {
 /*  Header Navigation                                                          */
 /* -------------------------------------------------------------------------- */
 
-function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
+function Nav() {
   const [scrolled, setScrolled] = useState(false);
   const [mobileOpen, setMobileOpen] = useState(false);
 
@@ -172,7 +142,7 @@ function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
           </div>
           <div className="flex flex-col">
             <span className="text-sm font-bold tracking-tight text-[#0d0f12]">Harshil Patel</span>
-            <span className="font-mono text-[11px] text-[#525866]">Web Developer</span>
+            <span className="font-mono text-[11px] text-[#525866]">Frontend Developer</span>
           </div>
         </a>
 
@@ -193,20 +163,6 @@ function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
 
         {/* Actions */}
         <div className="flex items-center gap-2.5">
-          <button
-            type="button"
-            onClick={onOpenCommand}
-            data-testid="command-trigger"
-            className="hidden items-center gap-2 rounded-full border border-black/10 bg-[#f4f5f7] px-3.5 py-1.5 text-xs text-[#525866] transition hover:border-black/25 hover:text-[#0d0f12] sm:flex cursor-pointer"
-            title="Quick Search (Cmd+K)"
-          >
-            <Search className="h-3.5 w-3.5 text-[#0d0f12]" />
-            <span>Search</span>
-            <kbd className="inline-flex h-5 items-center rounded border border-black/10 bg-white px-1.5 font-mono text-[10px] text-[#525866]">
-              ⌘K
-            </kbd>
-          </button>
-
           <a
             href="#contact"
             data-testid="nav-cta-talk"
@@ -245,21 +201,6 @@ function Nav({ onOpenCommand }: { onOpenCommand: () => void }) {
                     <ChevronRight className="h-4 w-4 text-[#525866]" />
                   </a>
                 ))}
-                <button
-                  type="button"
-                  onClick={() => {
-                    setMobileOpen(false);
-                    onOpenCommand();
-                  }}
-                  className="mt-3 flex items-center justify-between rounded-xl border border-black/15 bg-[#0d0f12] px-4 py-3 text-sm font-semibold text-white cursor-pointer"
-                >
-                  <span className="flex items-center gap-2">
-                    <Search className="h-4 w-4" /> Quick Search
-                  </span>
-                  <kbd className="rounded border border-white/20 bg-white/10 px-1.5 font-mono text-xs">
-                    ⌘K
-                  </kbd>
-                </button>
               </div>
             </SheetContent>
           </Sheet>
@@ -348,14 +289,14 @@ function Hero({ ready }: { ready: boolean }) {
             style={{ perspective: "900px" }}
           >
             <span className="hero-line block">Harshil Patel.</span>
-            <span className="hero-line block text-[#6b7280]">Web Developer.</span>
+            <span className="hero-line block text-[#6b7280]">Frontend Developer.</span>
           </h1>
 
           <p className="hero-copy mt-6 max-w-xl text-base leading-relaxed text-[#525866] md:text-lg">
-            I build fast, clean websites and web apps using{" "}
+            I craft clean, responsive websites and interactive web applications using{" "}
             <span className="font-semibold text-[#0d0f12]">React</span> and{" "}
-            <span className="font-semibold text-[#0d0f12]">JavaScript</span>. Simple to use, clear
-            to read, and smooth on every screen.
+            <span className="font-semibold text-[#0d0f12]">JavaScript</span>. Focused on reusable
+            components, intuitive UX, and smooth performance on every screen.
           </p>
 
           <div className="hero-actions mt-8 flex flex-col gap-5">
@@ -374,7 +315,7 @@ function Hero({ ready }: { ready: boolean }) {
               <MagneticWrap strength={0.16}>
                 <a
                   href={resumePdf}
-                  download="Harshil_Patel_Resume.pdf"
+                  download="Harshil_Patel.pdf"
                   data-testid="btn-download-resume"
                   className="group inline-flex items-center gap-2 rounded-full border border-black/15 bg-[#f4f5f7] px-6 py-3.5 text-sm font-semibold text-[#0d0f12] transition duration-200 hover:border-[#0d0f12] hover:bg-white"
                 >
@@ -613,14 +554,15 @@ function About() {
 
         <div className="about-reveal space-y-6 text-base leading-relaxed text-[#525866] md:col-span-6">
           <p>
-            I am Harshil Patel, a Computer Science graduate (B.Tech CSE) based in Pune, Maharashtra.
-            I build full-stack websites and web apps using React, JavaScript, Node.js, Express.js,
-            and MySQL.
+            I am Harshil Patel, a Frontend Developer (B.Tech CSE) based in Pune, Maharashtra. I
+            engineer responsive, user-friendly websites and interactive web applications using
+            HTML5, CSS3, JavaScript, React.js, Tailwind CSS, Node.js, Express.js, and MySQL.
           </p>
           <p>
             During my internships at <strong className="text-[#0d0f12]">Script India</strong> and{" "}
-            <strong className="text-[#0d0f12]">MeshDroid Technologies</strong>, I built a full-stack
-            CRM app with live notifications and a college portal with secure user logins.
+            <strong className="text-[#0d0f12]">MeshDroid Technologies</strong>, I engineered a
+            full-stack CRM application with real-time notifications and a college portal with secure
+            role-based authentication.
           </p>
 
           {/* Clean Hairline Facts Table */}
@@ -697,7 +639,8 @@ function TechStackRows() {
             Tools I <span className="text-[#6b7280]">Work With</span>
           </h2>
           <p className="mt-2 max-w-lg text-sm text-[#525866]">
-            The languages and tools I use to build websites from start to finish.
+            Core languages, frameworks, and tools I use to engineer responsive web applications end
+            to end.
           </p>
         </div>
 
@@ -821,7 +764,8 @@ function ExperienceSection({
             Where I <span className="text-[#6b7280]">Worked</span>
           </h2>
           <p className="mt-4 text-sm leading-relaxed text-[#525866]">
-            My internships building real websites, dashboards, and databases.
+            Hands-on internships delivering production websites, dashboards, REST APIs, and
+            relational databases.
           </p>
         </div>
 
@@ -1202,7 +1146,7 @@ function Footer() {
     <footer className="relative z-20 border-t border-black/10 bg-[#0d0f12] px-5 py-7 text-neutral-300 md:px-10">
       <div className="mx-auto flex max-w-[1320px] flex-wrap items-center justify-between gap-4 text-xs">
         <p>© {new Date().getFullYear()} Harshil Patel. All rights reserved.</p>
-        <p className="font-mono text-white">Built with React &amp; GSAP</p>
+        <p className="font-mono text-white">Engineered with React &amp; GSAP</p>
       </div>
     </footer>
   );
@@ -1236,78 +1180,6 @@ function Section({
 }
 
 /* -------------------------------------------------------------------------- */
-/*  Command Palette Modal (Cmd+K)                                              */
-/* -------------------------------------------------------------------------- */
-
-function CommandPaletteModal({
-  open,
-  onOpenChange,
-  onSelectProject,
-}: {
-  open: boolean;
-  onOpenChange: (open: boolean) => void;
-  onSelectProject: (p: Project) => void;
-}) {
-  return (
-    <CommandDialog open={open} onOpenChange={onOpenChange}>
-      <CommandInput placeholder="Search sections, projects, or actions..." />
-      <CommandList className="bg-white text-[#0d0f12]">
-        <CommandEmpty>Nothing found.</CommandEmpty>
-        <CommandGroup heading="Sections">
-          {NAV.map((item) => (
-            <CommandItem
-              key={item.href}
-              onSelect={() => {
-                onOpenChange(false);
-                window.location.hash = item.href;
-              }}
-            >
-              <ChevronRight className="mr-2 h-4 w-4 text-[#0d0f12]" />
-              <span>Go to {item.label}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="Projects">
-          {PROJECTS.map((p) => (
-            <CommandItem key={p.n} onSelect={() => onSelectProject(p)}>
-              <Code2 className="mr-2 h-4 w-4 text-[#0d0f12]" />
-              <span>{p.title}</span>
-              <span className="ml-auto font-mono text-xs text-[#525866]">{p.year}</span>
-            </CommandItem>
-          ))}
-        </CommandGroup>
-        <CommandSeparator />
-        <CommandGroup heading="Quick Actions">
-          <CommandItem
-            onSelect={() => {
-              onOpenChange(false);
-              const link = document.createElement("a");
-              link.href = resumePdf;
-              link.download = "Harshil_Patel_Resume.pdf";
-              link.click();
-            }}
-          >
-            <Download className="mr-2 h-4 w-4 text-[#0d0f12]" />
-            <span>Download Resume PDF</span>
-          </CommandItem>
-          <CommandItem
-            onSelect={() => {
-              onOpenChange(false);
-              navigator.clipboard.writeText("harshildeveloper10@gmail.com");
-              toast.success("Email copied!");
-            }}
-          >
-            <Copy className="mr-2 h-4 w-4 text-[#0d0f12]" />
-            <span>Copy Email (harshildeveloper10@gmail.com)</span>
-          </CommandItem>
-        </CommandGroup>
-      </CommandList>
-    </CommandDialog>
-  );
-}
-
-/* -------------------------------------------------------------------------- */
 /*  Project Detail Modal                                                       */
 /* -------------------------------------------------------------------------- */
 
@@ -1318,13 +1190,21 @@ function ProjectDetailModal({
   project: Project | null;
   onClose: () => void;
 }) {
+  const [activeView, setActiveView] = useState<"preview" | "architecture">("preview");
+
+  useEffect(() => {
+    setActiveView("preview");
+  }, [project]);
+
   if (!project) return null;
+
+  const isArchitecture = activeView === "architecture";
 
   return (
     <Dialog open={!!project} onOpenChange={(open) => !open && onClose()}>
-      <DialogContent className="max-h-[90vh] max-w-3xl overflow-y-auto border-black/12 bg-white text-[#0d0f12]">
+      <DialogContent className="max-h-[90vh] max-w-4xl overflow-y-auto border-black/12 bg-white text-[#0d0f12]">
         <DialogHeader>
-          <div className="flex items-center gap-3">
+          <div className="flex flex-wrap items-center gap-3">
             <span className="rounded-full bg-[#0d0f12] px-3 py-1 font-mono text-xs font-bold text-white">
               {project.n} · {project.role}
             </span>
@@ -1336,15 +1216,69 @@ function ProjectDetailModal({
           <DialogDescription className="text-sm text-[#525866]">{project.sub}</DialogDescription>
         </DialogHeader>
 
-        <div className="mt-4 space-y-6">
-          <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-black/10 bg-[#f4f5f7]">
-            <img
-              src={project.image}
-              alt={project.title}
-              width={1000}
-              height={600}
-              className="h-full w-full object-cover"
-            />
+        <div className="mt-3 space-y-6">
+          {/* Preview / System Architecture Switcher */}
+          <div className="space-y-3">
+            <div className="flex flex-wrap items-center justify-between gap-3">
+              <div className="inline-flex items-center gap-1 rounded-full border border-black/10 bg-[#f4f5f7] p-1">
+                <button
+                  type="button"
+                  onClick={() => setActiveView("preview")}
+                  data-testid="modal-tab-preview"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    !isArchitecture
+                      ? "bg-[#0d0f12] text-white"
+                      : "text-[#525866] hover:text-[#0d0f12]"
+                  }`}
+                >
+                  <Eye className="h-3.5 w-3.5" />
+                  Live UI Preview
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setActiveView("architecture")}
+                  data-testid="modal-tab-architecture"
+                  className={`inline-flex items-center gap-1.5 rounded-full px-3.5 py-1.5 text-xs font-semibold transition cursor-pointer ${
+                    isArchitecture
+                      ? "bg-[#0d0f12] text-white"
+                      : "text-[#525866] hover:text-[#0d0f12]"
+                  }`}
+                >
+                  <Layers className="h-3.5 w-3.5" />
+                  System Architecture
+                </button>
+              </div>
+
+              <a
+                href={isArchitecture ? project.architectureImage : project.image}
+                target="_blank"
+                rel="noopener noreferrer"
+                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#525866] transition hover:text-[#0d0f12]"
+              >
+                Open Full Image <ExternalLink className="h-3.5 w-3.5" />
+              </a>
+            </div>
+
+            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-black/10 bg-white">
+              <img
+                src={isArchitecture ? project.architectureImage : project.image}
+                alt={
+                  isArchitecture
+                    ? `${project.title} System Architecture Diagram`
+                    : `${project.title} Live Preview`
+                }
+                width={1200}
+                height={675}
+                className={`h-full w-full ${isArchitecture ? "object-contain p-1" : "object-cover"}`}
+              />
+            </div>
+
+            <p className="rounded-lg border border-black/8 bg-[#f4f5f7] px-3.5 py-2.5 text-xs leading-relaxed text-[#525866]">
+              <strong className="font-mono uppercase tracking-wider text-[#0d0f12]">
+                Architecture:{" "}
+              </strong>
+              {project.architectureSummary}
+            </p>
           </div>
 
           <div>
@@ -1353,7 +1287,34 @@ function ProjectDetailModal({
           </div>
 
           <div>
-            <h4 className="font-display text-base font-bold text-[#0d0f12]">Main Features</h4>
+            <h4 className="font-display text-base font-bold text-[#0d0f12]">
+              Concepts Used &amp; Where Applied
+            </h4>
+            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+              {project.concepts.map((item, idx) => (
+                <div
+                  key={item.concept}
+                  className="rounded-xl border border-black/10 bg-[#f4f5f7]/70 p-4"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <h5 className="font-display text-sm font-bold text-[#0d0f12]">
+                      {item.concept}
+                    </h5>
+                    <span className="shrink-0 font-mono text-[10px] font-bold text-[#525866]">
+                      {String(idx + 1).padStart(2, "0")}
+                    </span>
+                  </div>
+                  <p className="mt-1.5 inline-block rounded-md border border-black/10 bg-white px-2 py-0.5 font-mono text-[11px] font-medium text-[#0d0f12]">
+                    Where: {item.where}
+                  </p>
+                  <p className="mt-2 text-xs leading-relaxed text-[#525866]">{item.detail}</p>
+                </div>
+              ))}
+            </div>
+          </div>
+
+          <div>
+            <h4 className="font-display text-base font-bold text-[#0d0f12]">Key Highlights</h4>
             <ul className="mt-3 space-y-2">
               {project.features.map((feat, idx) => (
                 <li key={idx} className="flex items-center gap-2.5 text-sm text-[#525866]">
@@ -1366,7 +1327,7 @@ function ProjectDetailModal({
 
           <div>
             <h4 className="font-mono text-xs font-bold uppercase tracking-wider text-[#525866]">
-              Tools Used
+              Technologies Used
             </h4>
             <div className="mt-3 flex flex-wrap gap-2">
               {project.stack.map((st) => (

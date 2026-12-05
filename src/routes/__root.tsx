@@ -82,14 +82,14 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "description",
         content:
-          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+          "Portfolio of Harshil Patel — a Frontend Developer crafting clean, responsive websites and web applications with React.js and JavaScript.",
       },
       { name: "author", content: "Harshil Patel" },
       { property: "og:title", content: "Harshil Patel" },
       {
         property: "og:description",
         content:
-          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+          "Portfolio of Harshil Patel — a Frontend Developer crafting clean, responsive websites and web applications with React.js and JavaScript.",
       },
       { property: "og:type", content: "website" },
       { name: "twitter:card", content: "summary_large_image" },
@@ -97,7 +97,7 @@ export const Route = createRootRouteWithContext<{ queryClient: QueryClient }>()(
       {
         name: "twitter:description",
         content:
-          "Portfolio of Harshil Patel — a web developer building fast, clean websites and web apps with React and JavaScript.",
+          "Portfolio of Harshil Patel — a Frontend Developer crafting clean, responsive websites and web applications with React.js and JavaScript.",
       },
       {
         property: "og:image",

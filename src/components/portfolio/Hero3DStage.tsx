@@ -165,7 +165,7 @@ export function Hero3DStage({ ready = true }: { ready?: boolean }) {
           <div className="aspect-[4/4.35] w-full overflow-hidden">
             <img
               src={harshilPortrait}
-              alt="Harshil Patel — Web Developer"
+              alt="Harshil Patel — Frontend Developer"
               width={860}
               height={935}
               className="h-full w-full object-cover object-top"
@@ -179,7 +179,7 @@ export function Hero3DStage({ ready = true }: { ready?: boolean }) {
               </p>
             </div>
             <span className="rounded-full border border-black/10 bg-[#f4f5f7] px-3 py-1 font-mono text-[11px] font-semibold text-[#0d0f12]">
-              Web Developer
+              Frontend Developer
             </span>
           </div>
         </div>
@@ -209,7 +209,7 @@ export function Hero3DStage({ ready = true }: { ready?: boolean }) {
             <p className="font-mono text-[10px] font-semibold uppercase tracking-wider text-[#525866]">
               React &amp; JS
             </p>
-            <p className="text-xs font-semibold text-[#0d0f12]">Fast Web Apps</p>
+            <p className="text-xs font-semibold text-[#0d0f12]">Developer</p>
           </div>
         </div>
 

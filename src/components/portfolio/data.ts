@@ -1,6 +1,9 @@
 import projMdCollege from "@/assets/proj-mdcollege.png";
 import projPortfolio from "@/assets/proj-portfolio.png";
 import projScriptIndia from "@/assets/proj-scriptindia.png";
+import archMdCollege from "@/assets/arch-mdcollege.svg";
+import archPortfolio from "@/assets/arch-portfolio.svg";
+import archScriptIndia from "@/assets/arch-scriptindia.svg";
 import harshilPortrait from "@/assets/harshil-portrait.jpg";
 import meshdroidPdf from "../../../assets/Meshdroid Technologies Completion.pdf";
 import scriptIndiaPdf from "../../../assets/Script_India_Completion.pdf";
@@ -23,7 +26,6 @@ export interface TechSkill {
   icon: string;
   cat: "Frontend" | "Backend" | "Tools";
   level: string;
-  invert?: boolean;
   desc: string;
 }
 
@@ -33,7 +35,7 @@ export const STACK: TechSkill[] = [
     icon: `${DEVICON}/react/react-original.svg`,
     cat: "Frontend",
     level: "Strong",
-    desc: "Building clean user screens, reusable parts, and fast updates",
+    desc: "Engineering responsive UIs, reusable components, and dynamic state",
   },
   {
     name: "JavaScript",
@@ -107,6 +109,12 @@ export const STACK: TechSkill[] = [
   },
 ];
 
+export interface ProjectConcept {
+  concept: string;
+  where: string;
+  detail: string;
+}
+
 export interface Project {
   n: string;
   title: string;
@@ -116,43 +124,121 @@ export interface Project {
   stack: string[];
   blurb: string;
   deepBlurb: string;
+  architectureSummary: string;
+  concepts: ProjectConcept[];
   features: string[];
   href: string;
   image: string;
+  architectureImage: string;
 }
 
 export const PROJECTS: Project[] = [
   {
     n: "01",
     title: "Script India CRM",
-    sub: "Individual Full-Stack CRM Web App",
+    sub: "Full-Stack CRM Web Application",
     year: "2025 — 2026",
-    role: "Individual Project · Full-Stack",
+    role: "Full-Stack Engineering",
     stack: ["React", "Node.js", "Express.js", "MySQL", "Socket.io"],
     blurb:
-      "An individual full-stack CRM app built with React, Node.js, Express.js, and MySQL featuring JWT logins, role access, and Socket.io live alerts.",
+      "Engineered a full-stack CRM application using React.js, Node.js, Express.js, and MySQL featuring separate Admin and Employee panels, JWT authentication, and Socket.io real-time alerts.",
     deepBlurb:
-      "Built as an individual project during my internship at Script India from Nov 2025 to May 2026. I built the React screens, backend REST APIs, JWT login security, role-based access, MySQL database, and Socket.io live notifications across 9 CRM modules.",
+      "Engineered during my internship at Script India (Nov 2025 – May 2026) with dedicated Admin and Employee panels to manage leads, follow-ups, tasks, projects, meetings, and attendance. Established JWT + HTTP-only cookie authentication, role-based access control (RBAC), ownership validation, parameterized MySQL/TiDB SQL queries, Socket.io private rooms, GPS attendance verification, Cloudinary storage, and Nodemailer alerts.",
+    architectureSummary:
+      "Three-tier client-server architecture separating a dual-portal React.js SPA from a Node.js/Express REST & Socket.io backend, backed by parameterized MySQL/TiDB SQL queries, Cloudinary CDN storage, and Nodemailer SMTP automation.",
+    concepts: [
+      {
+        concept: "Dual-Portal Component Architecture",
+        where: "Admin Portal & Employee Portal (React.js + Tailwind CSS)",
+        detail:
+          "Structured modular, reusable React components and role-guarded routes separating Admin analytics (KPIs, lead funnel, team management) from Employee daily workflows (tasks, follow-ups, calendar).",
+      },
+      {
+        concept: "JWT & HTTP-Only Cookie Authentication",
+        where: "Login Flow, Session Persistence & Auth Middleware",
+        detail:
+          "Established signed JSON Web Tokens stored inside HTTP-only cookies instead of browser storage to mitigate XSS token exposure while validating session integrity on every API request.",
+      },
+      {
+        concept: "Role-Based Access Control (RBAC) & Ownership Validation",
+        where: "Express.js Middleware & Resource Endpoints",
+        detail:
+          "Enforced server-side permission middleware distinguishing Admin and Employee roles alongside record-level ownership verification so users only view or modify authorized leads and tasks.",
+      },
+      {
+        concept: "Real-Time WebSockets (Socket.io Private Rooms)",
+        where: "Notification Center & Live Module Updates",
+        detail:
+          "Integrated user-scoped Socket.io private rooms to broadcast instant notifications for new lead assignments, task status updates, and upcoming meetings without client polling.",
+      },
+      {
+        concept: "Parameterized SQL & Relational Schema",
+        where: "MySQL / TiDB Data Access Layer",
+        detail:
+          "Normalized relational tables connecting leads, follow-ups, tasks, projects, call/SMS logs, and attendance, executing parameterized SQL queries to eliminate SQL injection risks.",
+      },
+      {
+        concept: "GPS Geolocation & Unified Schedule Calendar",
+        where: "Attendance Check-In Module & Team Calendar",
+        detail:
+          "Captured browser Geolocation coordinates during check-in/check-out for automated GPS attendance verification and consolidated meetings, tasks, and follow-ups into one unified calendar.",
+      },
+      {
+        concept: "Cloud Media Pipeline & Email Automation",
+        where: "File Uploads (Cloudinary) & Notifications (Nodemailer)",
+        detail:
+          "Integrated Cloudinary CDN storage for profile photos and project attachments alongside Nodemailer SMTP pipelines for automated onboarding and lead/task alert emails.",
+      },
+    ],
     features: [
-      "9 CRM modules for leads, tasks, attendance, meetings, and reports",
-      "JWT login security with role-based access control (RBAC)",
-      "Real-time alerts powered by Socket.io",
-      "Full-stack backend built with Node.js, Express.js, and MySQL",
+      "Separate Admin and Employee panels for leads, follow-ups, tasks, projects, and meetings",
+      "JWT and HTTP-only cookie authentication with role-based access control (RBAC)",
+      "Socket.io private communication rooms, Cloudinary storage, and Nodemailer email alerts",
+      "Automated GPS attendance verification, unified schedule calendar, and parameterized SQL queries",
     ],
     href: "https://scriptindia-crm.vercel.app/",
     image: projScriptIndia,
+    architectureImage: archScriptIndia,
   },
   {
     n: "02",
     title: "MD College Portal",
     sub: "Student & College Management System",
     year: "2024",
-    role: "Full-Stack Developer",
+    role: "Full-Stack Engineering",
     stack: ["PHP", "MySQL", "JavaScript", "HTML5/CSS3"],
     blurb:
       "A complete college web portal to manage student and teacher logins, attendance, leave requests, and exam records.",
     deepBlurb:
-      "Built at MeshDroid Technologies to help a college move from paper records to an online system. I built the MySQL database and PHP backend with separate role-based logins for teachers and students, plus attendance and leave tracking.",
+      "Engineered at MeshDroid Technologies to digitize college academic records and administrative workflows. Structured the relational MySQL database and PHP backend with separate role-based access for teachers and students, alongside attendance and leave tracking.",
+    architectureSummary:
+      "Server-rendered web application pairing an HTML5/CSS3/JavaScript interface with Core PHP session controllers and a normalized MySQL academic database.",
+    concepts: [
+      {
+        concept: "PHP Session Authentication & Role Routing",
+        where: "Login Controller, Faculty Dashboard & Student Portal",
+        detail:
+          "Implemented server-side PHP $_SESSION validation and role checks routing faculty and students to dedicated academic dashboards with unauthorized route protection.",
+      },
+      {
+        concept: "Normalized Relational Database Design",
+        where: "MySQL Academic Tables (Students, Attendance, Leaves, Exams)",
+        detail:
+          "Structured primary and foreign key relationships across student profiles, attendance logs, leave applications, and exam marks for consistent multi-table retrieval.",
+      },
+      {
+        concept: "Server-Side CRUD & State Workflows",
+        where: "Attendance Marking, Leave Approvals & Exam Records",
+        detail:
+          "Engineered PHP form handlers and MySQLi queries enabling faculty to record daily attendance, approve student leave requests, and publish examination scores.",
+      },
+      {
+        concept: "Responsive Views & Client Validation",
+        where: "HTML5, CSS3 & Vanilla JavaScript DOM Forms",
+        detail:
+          "Constructed responsive portal layouts with client-side JavaScript validation to sanitize inputs before submitting server requests.",
+      },
+    ],
     features: [
       "Separate role-based logins for Teachers and Students",
       "Attendance and leave management system",
@@ -161,32 +247,62 @@ export const PROJECTS: Project[] = [
     ],
     href: "https://meshdroid.com/Mtcollege/home.php",
     image: projMdCollege,
+    architectureImage: archMdCollege,
   },
   {
     n: "03",
     title: "Personal Portfolio",
-    sub: "3D Animated Developer Website",
+    sub: "3D Interactive Frontend Website",
     year: "2026",
-    role: "Design & Development",
+    role: "UI/UX & Frontend Engineering",
     stack: ["React", "GSAP", "Tailwind CSS", "TypeScript", "Vite"],
     blurb:
-      "My personal developer portfolio featuring a monochrome theme, typing intro curtain, 3D portrait frame, and GSAP scroll animations.",
+      "Crafted a responsive portfolio website featuring a monochrome UI, typing intro curtain, 3D portrait stage, and GSAP ScrollTrigger animations.",
     deepBlurb:
-      "Designed and built to showcase my projects, skills, and work experience in a clean, minimal layout with 3D mouse-tilt effects, GSAP ScrollTrigger animations, and a working contact form.",
+      "Designed and engineered to present featured projects, technical skills, and internship experience in a minimal responsive layout with interactive 3D pointer-tilt effects, GSAP scroll choreography, and a Web3Forms contact workflow.",
+    architectureSummary:
+      "TanStack Start SSR application styled with Tailwind CSS, driven by GPU-accelerated GSAP 3D timelines, Web Audio synthesis, and serverless Web3Forms contact integration.",
+    concepts: [
+      {
+        concept: "SSR Shell & Type-Safe Routing",
+        where: "TanStack Start, Vite & Nitro Production Pipeline",
+        detail:
+          "Configured server-side rendering, document metadata, and hashed static assets for rapid initial render and clean SEO previews.",
+      },
+      {
+        concept: "GSAP ScrollTrigger & 3D Transform Choreography",
+        where: "Hero 3D Portrait Stage, Pinned Project Deck & Timeline Rails",
+        detail:
+          "Applied gsap.quickTo pointer tracking, ScrollTrigger pinning, and hardware-accelerated CSS preserve-3d transforms with prefers-reduced-motion fallbacks.",
+      },
+      {
+        concept: "Synchronized Web Audio API Playback",
+        where: "Intro Typing Curtain Reveal",
+        detail:
+          "Decoded trimmed keystroke audio sprites into AudioContext buffers to trigger crisp per-character sound cues aligned with the GSAP typing sequence.",
+      },
+      {
+        concept: "Accessible Modals & Serverless Form Delivery",
+        where: "Radix Dialog/Sheet Modals & Contact Section",
+        detail:
+          "Integrated Radix UI dialog primitives alongside async Web3Forms fetch requests, clipboard utilities, and Sonner status notifications.",
+      },
+    ],
     features: [
       "Typing intro screen with smooth split-curtain reveal",
       "3D mouse-reactive portrait and pinned scroll project deck",
-      "Clean monochrome layout built for phone and desktop",
+      "Responsive monochrome layout optimized for mobile and desktop viewports",
       "Working contact form powered by Web3Forms",
     ],
     href: "https://harshill-portfolio.vercel.app/",
     image: projPortfolio,
+    architectureImage: archPortfolio,
   },
 ];
 
 export const STATS = [
   { label: "B.Tech CGPA", value: 8.38, decimals: 2, suffix: "", sub: "Computer Science" },
-  { label: "Projects Built", value: 3, decimals: 0, suffix: "+", sub: "Live Web Apps" },
+  { label: "Featured Projects", value: 3, decimals: 0, suffix: "+", sub: "Live Web Apps" },
   { label: "Tech Skills", value: 11, decimals: 0, suffix: "", sub: "Frontend & Backend" },
   {
     label: "Internships",
@@ -205,7 +321,7 @@ export const EDUCATION = [
     degree: "Bachelor of Technology in Computer Science & Engineering",
     grade: "8.38 / 10 CGPA",
     details:
-      "Completed B.Tech in Computer Science & Engineering with focus on full-stack web development, databases, and software engineering.",
+      "Completed B.Tech in Computer Science & Engineering focusing on frontend architecture, REST APIs, relational databases, and software engineering.",
   },
   {
     period: "2020 — 2022",
@@ -230,8 +346,8 @@ export const EXPERIENCE = [
     domain: "scriptindia.in",
     location: "Vapi, Gujarat",
     role: "Web Developer Intern",
-    body: "Built the Script India CRM app on my own using React, Node.js, Express.js, and MySQL. Added JWT login security, role-based access (RBAC), Socket.io live alerts, and 9 CRM modules covering leads, tasks, attendance, meetings, reports, and dashboards.",
-    stack: ["React", "Node.js", "Express.js", "MySQL", "Socket.io", "JWT Auth"],
+    body: "Engineered CRUD workflows and a full-stack CRM web application using React.js, JavaScript, Node.js, Express.js, and MySQL. Implemented JWT authentication, Socket.io real-time alerts, Cloudinary file storage, and Nodemailer emails, while exploring .NET fundamentals.",
+    stack: ["React", "Node.js", "Express.js", "MySQL", "Socket.io", "JWT Auth", "Cloudinary"],
     certificate: scriptIndiaPdf,
     certTitle: "Script India Internship Certificate",
   },
@@ -241,7 +357,7 @@ export const EXPERIENCE = [
     domain: "meshdroid.com",
     location: "Navsari, Gujarat",
     role: "Web Developer Intern",
-    body: "Built a College Management System using PHP, MySQL, HTML, CSS, and JavaScript. Added student and teacher login access along with attendance and leave tracking.",
+    body: "Engineered a College Management System using Core PHP, MySQL, HTML5, CSS3, and JavaScript. Implemented role-based student and teacher portals along with database-backed attendance and leave tracking.",
     stack: ["PHP", "MySQL", "JavaScript", "HTML", "CSS"],
     certificate: meshdroidPdf,
     certTitle: "MeshDroid Technologies Completion Certificate",

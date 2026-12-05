@@ -341,7 +341,7 @@ export function PinnedProjects3D({ onSelectProject }: { onSelectProject: (p: Pro
           Featured Projects
         </h2>
         <p className="mt-2 text-sm text-[#525866]">
-          Real websites and web apps I built and launched.
+          Production websites and full-stack web applications I engineered and deployed.
         </p>
 
         <div className="mt-8 space-y-6">

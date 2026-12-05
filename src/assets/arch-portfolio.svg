@@ -1,0 +1,105 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" role="img" aria-labelledby="title desc">
+  <title id="title">Personal Portfolio Architecture</title>
+  <desc id="desc">TanStack Start SSR architecture combining React 19 UI layers, GSAP 3D choreography, Web Audio synthesis, and serverless Web3Forms contact integration.</desc>
+  <defs>
+    <pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse">
+      <circle cx="1.5" cy="1.5" r="1" fill="#e2e5ea" />
+    </pattern>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M 0 1.5 L 9 5 L 0 8.5 z" fill="#0d0f12" />
+    </marker>
+  </defs>
+
+  <rect width="1200" height="675" fill="#ffffff" />
+  <rect width="1200" height="675" fill="url(#grid)" opacity="0.6" />
+
+  <!-- Header -->
+  <rect x="36" y="28" width="1128" height="54" rx="12" fill="#ffffff" stroke="#d4d8df" stroke-width="1.5" />
+  <rect x="52" y="43" width="10" height="24" rx="3" fill="#0d0f12" />
+  <text x="74" y="54" font-family="Inter, system-ui, sans-serif" font-size="16" font-weight="700" fill="#0d0f12" dominant-baseline="middle">PERSONAL PORTFOLIO — FRONTEND ARCHITECTURE</text>
+  <rect x="782" y="40" width="366" height="30" rx="15" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1" />
+  <text x="965" y="56" font-family="JetBrains Mono, monospace" font-size="11" font-weight="600" fill="#525866" text-anchor="middle" dominant-baseline="middle">REACT 19 · TYPESCRIPT · GSAP · TAILWIND · WEB AUDIO</text>
+
+  <!-- Column 1 -->
+  <rect x="36" y="102" width="320" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="58" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">01 / ROUTING &amp; SSR SHELL</text>
+  <text x="58" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">TanStack Start + Vite</text>
+  <text x="58" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">SSR Hydration · SEO Metadata</text>
+
+  <rect x="56" y="204" width="280" height="162" rx="12" fill="#0d0f12" />
+  <text x="72" y="234" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Root Document &amp; Routing</text>
+  <text x="72" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• __root.tsx Head &amp; Meta Tags</text>
+  <text x="72" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Google Fonts Preconnect Pipeline</text>
+  <text x="72" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Type-Safe Route Tree Generation</text>
+  <text x="72" y="328" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Nitro SSR &amp; Static Asset Hashing</text>
+
+  <rect x="56" y="384" width="280" height="176" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="72" y="414" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Design System &amp; Data Layer</text>
+  <text x="72" y="442" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Swiss Minimal Monochrome Tokens</text>
+  <text x="72" y="464" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Structured Projects, Skills &amp; CV Data</text>
+  <text x="72" y="486" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Radix Accessible Dialog &amp; Sheet UI</text>
+  <text x="72" y="508" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Responsive Mobile &amp; Desktop Grids</text>
+
+  <!-- Arrows Col 1 -> Col 2 -->
+  <line x1="356" y1="285" x2="432" y2="285" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="364" y="262" width="62" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="395" y="272" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">HYDRATE</text>
+
+  <line x1="356" y1="470" x2="432" y2="470" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="364" y="447" width="62" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="395" y="457" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">PROPS</text>
+
+  <!-- Column 2 -->
+  <rect x="438" y="102" width="324" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="460" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">02 / MOTION &amp; AUDIO ENGINE</text>
+  <text x="460" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">GSAP 3D &amp; Web Audio</text>
+  <text x="460" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">GPU Transforms · ScrollTrigger</text>
+
+  <rect x="458" y="204" width="284" height="150" rx="12" fill="#ffffff" stroke="#0d0f12" stroke-width="1.5" />
+  <text x="474" y="234" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Intro Curtain &amp; Audio Sync</text>
+  <text x="474" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Character-by-Character Typing Reveal</text>
+  <text x="474" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Web Audio API Sprite Slicing</text>
+  <text x="474" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Split-Curtain Reveal Callback</text>
+  <text x="474" y="328" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Reduced-Motion Accessibility Guard</text>
+
+  <rect x="458" y="372" width="284" height="188" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="474" y="402" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">3D Stage &amp; Scroll Choreography</text>
+  <text x="474" y="430" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Hero 3D Pointer-Tilt Portrait Rig</text>
+  <text x="474" y="452" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Pinned ScrollTrigger Project Deck</text>
+  <text x="474" y="474" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• MagneticWrap &amp; DepthCard3D Tilt</text>
+  <text x="474" y="496" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Scrubbed Progress &amp; Rail Counters</text>
+
+  <!-- Arrows Col 2 -> Col 3 -->
+  <line x1="762" y1="285" x2="838" y2="285" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="769" y="262" width="64" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="801" y="272" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">JSON POST</text>
+
+  <line x1="762" y1="470" x2="838" y2="470" stroke="#0d0f12" stroke-width="2" marker-end="url(#arrow)" />
+  <rect x="769" y="447" width="64" height="18" rx="4" fill="#ffffff" stroke="#d4d8df" stroke-width="1" />
+  <text x="801" y="457" font-family="JetBrains Mono, monospace" font-size="9.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">STATIC PDF</text>
+
+  <!-- Column 3 -->
+  <rect x="844" y="102" width="320" height="484" rx="16" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="866" y="132" font-family="JetBrains Mono, monospace" font-size="11" font-weight="700" letter-spacing="1.2" fill="#525866">03 / INTERACTIONS &amp; ASSETS</text>
+  <text x="866" y="156" font-family="Inter, system-ui, sans-serif" font-size="18" font-weight="700" fill="#0d0f12">Delivery &amp; Modals</text>
+  <text x="866" y="175" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">Serverless Contact · Media Preview</text>
+
+  <rect x="864" y="204" width="280" height="162" rx="12" fill="#0d0f12" />
+  <text x="880" y="234" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#ffffff">Web3Forms Contact API</text>
+  <text x="880" y="262" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Async Fetch Inquiry Submission</text>
+  <text x="880" y="284" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Loading State &amp; Inline Feedback</text>
+  <text x="880" y="306" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Clipboard Copy + Sonner Toasts</text>
+  <text x="880" y="328" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#d4d8df">• Direct Email &amp; Phone Actions</text>
+
+  <rect x="864" y="384" width="280" height="176" rx="12" fill="#ffffff" stroke="#cfd5df" stroke-width="1.5" />
+  <text x="880" y="414" font-family="Inter, system-ui, sans-serif" font-size="14" font-weight="700" fill="#0d0f12">Project &amp; Credential Modals</text>
+  <text x="880" y="442" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• UI Preview &amp; Architecture Diagrams</text>
+  <text x="880" y="464" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Concept &amp; Module Breakdown</text>
+  <text x="880" y="486" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Embedded Internship Certificate PDF</text>
+  <text x="880" y="508" font-family="Inter, system-ui, sans-serif" font-size="12" fill="#525866">• Direct Harshil_Patel.pdf Download</text>
+
+  <!-- Footer -->
+  <rect x="36" y="604" width="1128" height="44" rx="10" fill="#f4f5f7" stroke="#d4d8df" stroke-width="1.5" />
+  <text x="600" y="627" font-family="JetBrains Mono, monospace" font-size="11.5" font-weight="600" fill="#0d0f12" text-anchor="middle" dominant-baseline="middle">SSR: TanStack Start   |   MOTION: GSAP ScrollTrigger &amp; quickTo   |   AUDIO: Web Audio API   |   CONTACT: Web3Forms</text>
+</svg>
+
