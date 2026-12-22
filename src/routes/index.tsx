@@ -554,15 +554,17 @@ function About() {
 
         <div className="about-reveal space-y-6 text-base leading-relaxed text-[#525866] md:col-span-6">
           <p>
-            I am Harshil Patel, a Frontend Developer (B.Tech CSE) based in Pune, Maharashtra. I
-            engineer responsive, user-friendly websites and interactive web applications using
-            HTML5, CSS3, JavaScript, React.js, Tailwind CSS, Node.js, Express.js, and MySQL.
+            I am Harshil Patel, a Frontend Developer and B.Tech Computer Science graduate (2026)
+            based in Pune, Maharashtra. I engineer responsive, user-friendly interfaces using
+            React.js, JavaScript (ES6+), TypeScript, HTML5, CSS3, Tailwind CSS, React Hooks, and
+            RESTful API integration.
           </p>
           <p>
             During my internships at <strong className="text-[#0d0f12]">Script India</strong> and{" "}
-            <strong className="text-[#0d0f12]">MeshDroid Technologies</strong>, I engineered a
-            full-stack CRM application with real-time notifications and a college portal with secure
-            role-based authentication.
+            <strong className="text-[#0d0f12]">MeshDroid Technologies</strong>, I contributed to
+            interactive CRM dashboards with real-time notifications, engineered a College Management
+            System, and delivered a live commercial client website with on-page SEO and production
+            deployment.
           </p>
 
           {/* Clean Hairline Facts Table */}
@@ -1250,16 +1252,21 @@ function ProjectDetailModal({
               </div>
 
               <a
-                href={isArchitecture ? project.architectureImage : project.image}
+                href={project.href}
                 target="_blank"
                 rel="noopener noreferrer"
-                className="inline-flex items-center gap-1.5 font-mono text-xs font-semibold text-[#525866] transition hover:text-[#0d0f12]"
+                data-testid="modal-open-live-site"
+                className="inline-flex items-center gap-1.5 rounded-full border border-black/15 bg-white px-3.5 py-1.5 font-mono text-xs font-semibold text-[#0d0f12] transition hover:border-[#0d0f12] hover:bg-[#f4f5f7]"
               >
-                Open Full Image <ExternalLink className="h-3.5 w-3.5" />
+                Open Live Website <ExternalLink className="h-3.5 w-3.5" />
               </a>
             </div>
 
-            <div className="relative aspect-[16/9] overflow-hidden rounded-xl border border-black/10 bg-white">
+            <div
+              className={`relative aspect-[16/9] overflow-hidden rounded-xl border border-black/10 ${
+                isArchitecture ? "bg-white" : "bg-[#f4f5f7]"
+              }`}
+            >
               <img
                 src={isArchitecture ? project.architectureImage : project.image}
                 alt={
@@ -1269,7 +1276,7 @@ function ProjectDetailModal({
                 }
                 width={1200}
                 height={675}
-                className={`h-full w-full ${isArchitecture ? "object-contain p-1" : "object-cover"}`}
+                className={`h-full w-full object-contain ${isArchitecture ? "p-1" : ""}`}
               />
             </div>
 

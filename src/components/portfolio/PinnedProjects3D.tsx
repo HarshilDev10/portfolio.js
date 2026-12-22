@@ -302,16 +302,18 @@ export function PinnedProjects3D({ onSelectProject }: { onSelectProject: (p: Pro
                   transformStyle: "preserve-3d",
                   pointerEvents: activeIndex === i ? "auto" : "none",
                 }}
-                className="deck-card-3d absolute inset-0 overflow-hidden rounded-2xl border border-black/12 bg-white shadow-2xl"
+                className="deck-card-3d absolute inset-0 flex flex-col overflow-hidden rounded-2xl border border-black/12 bg-white shadow-2xl"
               >
-                <img
-                  src={project.image}
-                  alt={`${project.title} Preview`}
-                  width={1000}
-                  height={625}
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-x-0 bottom-0 flex items-center justify-between border-t border-black/10 bg-white/95 px-6 py-4 backdrop-blur">
+                <div className="relative flex-1 overflow-hidden bg-[#f4f5f7]">
+                  <img
+                    src={project.image}
+                    alt={`${project.title} Preview`}
+                    width={1000}
+                    height={625}
+                    className="h-full w-full object-cover object-top"
+                  />
+                </div>
+                <div className="flex shrink-0 items-center justify-between border-t border-black/10 bg-white px-6 py-4">
                   <div>
                     <span className="font-mono text-xs font-semibold text-[#525866]">
                       {project.n} · {project.year}
@@ -357,7 +359,7 @@ export function PinnedProjects3D({ onSelectProject }: { onSelectProject: (p: Pro
                     src={project.image}
                     alt={project.title}
                     loading="lazy"
-                    className="h-full w-full object-cover"
+                    className="h-full w-full object-cover object-top"
                   />
                   <span className="absolute right-3 top-3 rounded-full bg-white/95 px-3 py-1 font-mono text-xs font-semibold text-[#0d0f12]">
                     {project.year}
